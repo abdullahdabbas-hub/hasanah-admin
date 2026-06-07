@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 
-type Content = { id: string; content_type: string; arabic_text: string; source: string; status: string; category_id: string };
+type Content = { id: string; type: string; arabic_text: string; source: string; status: string; category_id: string };
 type Category = { id: string; name_arabic: string };
 
 export default function Dashboard() {
@@ -16,7 +16,7 @@ export default function Dashboard() {
 
   // Form state
   const [form, setForm] = useState({
-    content_type: 'hadith',
+    type:         'hadith',
     arabic_text:  '',
     source:       '',
     category_id:  '',
@@ -52,7 +52,7 @@ export default function Dashboard() {
     if (error) setMsg('❌ خطأ: ' + error.message);
     else {
       setMsg('✅ تم الحفظ بنجاح');
-      setForm({ content_type: 'hadith', arabic_text: '', source: '', category_id: '', status: 'published' });
+      setForm({ type: 'hadith', arabic_text: '', source: '', category_id: '', status: 'published' });
       loadData();
     }
     setSaving(false);
@@ -70,7 +70,7 @@ export default function Dashboard() {
     loadData();
   }
 
-  const filtered = filter === 'all' ? contents : contents.filter(c => c.content_type === filter);
+  const filtered = filter === 'all' ? contents : contents.filter(c => c.type === filter);
 
   const typeLabel: Record<string, string> = { hadith: 'حديث', dua: 'دعاء', athkar: 'ذكر' };
   const typeColor: Record<string, string> = { hadith: 'bg-blue-100 text-blue-700', dua: 'bg-green-100 text-green-700', athkar: 'bg-yellow-100 text-yellow-700' };
@@ -124,7 +124,7 @@ export default function Dashboard() {
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <label className="block text-sm text-gray-600 mb-1">النوع</label>
-                  <select value={form.content_type} onChange={e => setForm({...form, content_type: e.target.value})}
+                  <select value={form.type} onChange={e => setForm({...form, type: e.target.value})}
                     className="w-full border rounded-lg p-2 text-right bg-gray-50">
                     <option value="hadith">حديث</option>
                     <option value="dua">دعاء</option>
@@ -186,8 +186,8 @@ export default function Dashboard() {
                   <div key={item.id} className="bg-white rounded-xl p-4 shadow-sm border flex gap-4 items-start">
                     <div className="flex-1">
                       <div className="flex items-center gap-2 mb-2">
-                        <span className={`text-xs px-2 py-0.5 rounded-full ${typeColor[item.content_type] || 'bg-gray-100 text-gray-600'}`}>
-                          {typeLabel[item.content_type] || item.content_type}
+                        <span className={`text-xs px-2 py-0.5 rounded-full ${typeColor[item.type] || 'bg-gray-100 text-gray-600'}`}>
+                          {typeLabel[item.type] || item.type}
                         </span>
                         <span className={`text-xs px-2 py-0.5 rounded-full ${item.status === 'published' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-500'}`}>
                           {item.status === 'published' ? 'منشور' : 'مسودة'}
